@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ShieldAlert, Gamepad2, MessageSquareWarning } from "lucide-react";
+import { ShieldAlert, Gamepad2, MessageSquareWarning, FileSearch } from "lucide-react";
 
 /**
  * Public-facing layout with a simple header and footer.
@@ -32,6 +32,13 @@ export default function PublicLayout({
             >
               <MessageSquareWarning className="h-4 w-4" />
               Chat Sim
+            </Link>
+            <Link
+              href="/spot-fake"
+              className="flex items-center gap-1 text-sm font-medium hover:text-orange-600 transition-colors"
+            >
+              <FileSearch className="h-4 w-4" />
+              Spot Fake
             </Link>
             <Link
               href="/game"

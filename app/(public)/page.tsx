@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { MessageSquareWarning, Gamepad2 } from "lucide-react";
+import { MessageSquareWarning, Gamepad2, FileSearch } from "lucide-react";
 import { HeroSection } from "@/components/features/hero-section";
 import { ScamPatternsGrid } from "@/components/features/scam-patterns-grid";
 
@@ -19,7 +19,7 @@ export default function PublicHomePage() {
         <h2 className="text-2xl md:text-3xl font-bold mb-6 text-center">
           Test Your Awareness
         </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-4xl mx-auto">
           {/* Phishing or Not? Game */}
           <Link
             href="/game"
@@ -50,6 +50,24 @@ export default function PublicHomePage() {
               </h3>
               <p className="text-sm text-gray-500">
                 Role-play a real OTP scam conversation
+              </p>
+            </div>
+          </Link>
+
+          {/* Spot the Fake Slip */}
+          <Link
+            href="/spot-fake"
+            className="group flex items-center gap-4 p-5 bg-white rounded-xl border-2 hover:border-orange-400 hover:shadow-lg transition-all"
+          >
+            <div className="p-3 bg-orange-50 rounded-lg group-hover:bg-orange-100 transition-colors">
+              <FileSearch className="h-6 w-6 text-orange-600" />
+            </div>
+            <div>
+              <h3 className="font-semibold text-lg">
+                Play: Spot the Fake Slip
+              </h3>
+              <p className="text-sm text-gray-500">
+                Find 3 red flags in a fake payment slip
               </p>
             </div>
           </Link>
