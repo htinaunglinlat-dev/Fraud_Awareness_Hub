@@ -64,6 +64,12 @@ export default function PublicLayout({
           <p className="mt-1">
             Protecting Myanmar communities from digital banking scams.
           </p>
+          <Link
+            href="/dashboard"
+            className="inline-block mt-3 text-xs text-gray-400 hover:text-gray-600 transition-colors"
+          >
+            Admin Login
+          </Link>
         </div>
       </footer>
     </div>
