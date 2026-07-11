@@ -1,39 +1,79 @@
-import { Gamepad2, ShieldQuestion } from "lucide-react";
+import { Gamepad2, ScanSearch, ShieldCheck, Zap } from "lucide-react";
 import { PhishingGame } from "@/components/features/phishing-game";
+import { AnimatedBackground } from "@/components/section/animated-background";
+
+const gameFeatures = [
+  { label: "8 scenarios", icon: Gamepad2 },
+  { label: "Instant feedback", icon: Zap },
+  { label: "Practical red flags", icon: ScanSearch },
+] as const;
 
 /**
  * "Phishing or Not?" game page.
  * Presents users with mock SMS, Viber, and Email messages
  * and asks them to identify whether each is a scam or legitimate.
- * Includes feedback with explanations and red flags.
  */
 export default function GamePage() {
   return (
-    <div className="bg-gray-50 min-h-screen">
-      {/* Page Header */}
-      <div className="bg-white border-b">
-        <div className="max-w-2xl mx-auto px-4 py-8 text-center">
-          <div className="mx-auto mb-4 p-3 bg-red-50 rounded-full w-fit">
-            <ShieldQuestion className="h-8 w-8 text-red-600" />
-          </div>
-          <h1 className="text-3xl md:text-4xl font-bold mb-2">
-            Phishing or Not?
-          </h1>
-          <p className="text-gray-500 max-w-md mx-auto">
-            Test your scam detection skills! Read each message and decide if
-            it&apos;s legitimate or a scam. Learn the red flags along the way.
-          </p>
-          <div className="flex items-center justify-center gap-2 mt-4">
-            <Gamepad2 className="h-5 w-5 text-red-600" />
-            <span className="text-sm text-gray-400">
-              8 scenarios • Instant feedback • Learn red flags
-            </span>
+    <div className="min-h-screen bg-zinc-50">
+      <section className="relative isolate overflow-hidden text-white">
+        <AnimatedBackground />
+
+        <div className="relative z-10 mx-auto max-w-6xl px-4 pt-32 pb-24 md:pt-40 md:pb-32">
+          <div className="max-w-3xl">
+            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-white/[0.06] px-3 py-1.5 text-xs font-semibold tracking-[0.12em] text-cyan-200 uppercase backdrop-blur-xl">
+              <ShieldCheck className="size-4" />
+              Interactive safety training
+            </div>
+
+            <h1 className="text-4xl font-bold tracking-tight sm:text-5xl md:text-7xl">
+              Phishing{" "}
+              <span className="bg-linear-to-r from-cyan-300 via-blue-400 to-violet-400 bg-clip-text text-transparent">
+                or Not?
+              </span>
+            </h1>
+
+            <p className="mt-5 max-w-2xl text-base leading-7 text-zinc-300 md:text-xl md:leading-8">
+              Read messages inspired by real scam tactics, make your call, and
+              learn which details reveal the truth.
+            </p>
+
+            <div className="mt-8 flex flex-wrap gap-3">
+              {gameFeatures.map((feature) => {
+                const Icon = feature.icon;
+
+                return (
+                  <div
+                    key={feature.label}
+                    className="flex items-center gap-2 rounded-xl border border-white/10 bg-black/20 px-3.5 py-2.5 text-sm text-zinc-300 backdrop-blur-xl"
+                  >
+                    <Icon className="size-4 text-cyan-300" />
+                    {feature.label}
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* Game Component */}
-      <PhishingGame />
+      <section className="relative z-20 -mt-12 px-4 pb-20 md:-mt-16 md:pb-28">
+        <div className="mx-auto max-w-3xl overflow-hidden rounded-3xl border border-zinc-200/80 bg-white shadow-[0_30px_90px_-35px_rgba(9,9,12,0.35)]">
+          <div className="flex items-center justify-between border-b border-zinc-100 bg-zinc-50/80 px-5 py-3 text-xs text-zinc-500 sm:px-7">
+            <div className="flex items-center gap-2">
+              <span className="relative flex size-2">
+                <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60" />
+                <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
+              </span>
+              Training session ready
+            </div>
+            <span className="hidden sm:inline">
+              Choose carefully—there is no timer
+            </span>
+          </div>
+          <PhishingGame />
+        </div>
+      </section>
     </div>
   );
 }
