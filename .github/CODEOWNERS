@@ -1,0 +1,13 @@
+# Code Owners — one owner per area
+# Replace @placeholder with real GitHub usernames
+
+# Default: all files require review from at least one team member
+*                       @team-18-maintainers
+
+# App code
+/app/                   @kingquiet-bot
+/components/            @kingquiet-bot
+/lib/                   @kingquiet-bot
+
+# Config & CI
+/.github/               @kingquiet-bot
