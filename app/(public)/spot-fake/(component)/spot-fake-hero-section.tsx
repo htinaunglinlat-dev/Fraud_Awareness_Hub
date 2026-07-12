@@ -3,6 +3,7 @@
 import { AlertTriangle, SearchAlert, ShieldCheckIcon } from "lucide-react";
 import { motion } from "framer-motion";
 import { AnimatedBackground } from "@/components/section/animated-background";
+import { SecurityTipCard } from "@/components/card/security-tip-card";
 
 export function SpotFakeHeroSection() {
   return (
@@ -33,7 +34,7 @@ export function SpotFakeHeroSection() {
         </motion.p>
         {/* Urgent Warning Banner - Glass Effect */}
         <div className="flex gap-10">
-          <motion.div
+          {/* <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
@@ -49,24 +50,19 @@ export function SpotFakeHeroSection() {
                 payment shown in your official banking app.
               </p>
             </div>
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="flex items-start gap-5 rounded-xl p-4 mb-8 border-2 border-green-500/55 bg-green-500/20 shadow-lg backdrop-blur-3xl backdrop-saturate-150"
-          >
-            <ShieldCheckIcon className="size-14 text-green-500 mt-0.5" />
-            <div>
-              <h2 className="font-semibold text-2xl text-green-500">
-                Confirm independently
-              </h2>
-              <p className="text-slate-300 mt-1">
-                Never trust a screenshot alone. Check your balance or
-                transaction history before handing over goods or sending money.
-              </p>
-            </div>
-          </motion.div>
+          </motion.div> */}
+          <SecurityTipCard
+            type="warning"
+            // Icon={SearchAlert}
+            title="Check every detail"
+            description="Compare the sender, amount, date, and transaction ID with the payment shown in your official banking app."
+          />
+          <SecurityTipCard
+            type="danger"
+            // Icon={AlertTriangle}
+            title="Confirm independently"
+            description="Never trust a screenshot alone. Check your balance or transaction history before handing over goods or sending money."
+          />
         </div>
       </div>
     </section>

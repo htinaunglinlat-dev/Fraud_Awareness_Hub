@@ -2,12 +2,7 @@
 
 import Image from "next/image";
 import { useCallback, useState } from "react";
-import {
-  AlertTriangle,
-  CheckCircle2,
-  RotateCcw,
-  Search,
-} from "lucide-react";
+import { AlertTriangle, CheckCircle2, RotateCcw, Search } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 
 import KBZBankPng from "@/public/kbz-bank.png";
@@ -274,9 +269,7 @@ export function KBZReceipt({ receipt, className }: KBZReceiptProps) {
               <div className="flex items-start gap-3">
                 <AlertTriangle className="mt-0.5 size-5 shrink-0 text-amber-300" />
                 <div>
-                  <p className="text-sm font-bold">
-                    {activeInspection.label}
-                  </p>
+                  <p className="text-sm font-bold">{activeInspection.label}</p>
                   <p className="mt-1 text-xs leading-5 text-blue-100">
                     {activeInspection.hint}
                   </p>
@@ -299,7 +292,8 @@ export function KBZReceipt({ receipt, className }: KBZReceiptProps) {
                   <p className="text-sm font-bold">Receipt check complete</p>
                   <p className="mt-1 text-xs leading-5 text-emerald-100/80">
                     You inspected the amount, timestamp, and transaction number.
-                    Always confirm the final payment inside your own banking app.
+                    Always confirm the final payment inside your own banking
+                    app.
                   </p>
                 </div>
               </div>
